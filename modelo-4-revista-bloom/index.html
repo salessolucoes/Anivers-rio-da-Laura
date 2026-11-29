@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6dfe4">
+<meta property="og:title" content="Você está convidado(a) · 15 anos de Laura Glis">
+<meta property="og:description" content="14 de fevereiro de 2027 · Chácara Lima · a partir das 12h30">
+<link rel="icon" href="data:,">
+<title>15 anos de Laura Glis</title>
+<link rel="stylesheet" href="../css/fontes.css">
+<link rel="stylesheet" href="../css/base.css">
+<script src="../js/config.js" defer></script>
+<script src="../js/vendor/qrcode.js" defer></script>
+<script src="../js/base.js" defer></script>
+<style>
+  :root { --cor: #c4567a; --cor2: #b08a4a; --tx: #1d1517; --card: #fff; --borda: #e6d6da; --bod: "Bodoni Moda", Didot, serif;
+          --ing-f1: #ffffff; --ing-f2: #f4e6ea; --ing-tx: #1d1517; }
+  html, body { height: 100%; overflow: hidden; background: #111; }
+  .dsf { --dsf-bg: #f8f4f1; --dsf-ac: #c4567a; }
+  .dsf-tit { font-family: var(--bod); font-weight: 700; font-size: 38px; }
+  .quiz { text-align: left; border-top: 2px solid var(--tx); padding-top: 16px; }
+  .quiz small { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--cor); }
+  .quiz h3 { font: 700 24px/1.2 var(--bod); margin: 6px 0 14px; }
+  .quiz button { display: block; width: 100%; margin-bottom: 8px; padding: 14px 16px; text-align: left; border: 1px solid var(--borda); background: #fff; font: 500 18px var(--serif); transition: .25s; }
+  .quiz button.certa { background: var(--tx); border-color: var(--tx); color: #fff; }
+  .quiz button.errada { color: #b9a1a8; text-decoration: line-through; }
+
+  /* INTRO PAPARAZZI */
+  #intro { position: fixed; inset: 0; z-index: 60; background: #0a0809; color: #fff; overflow: hidden; display: flex; align-items: center; justify-content: center; transition: opacity 1s, visibility 1s; }
+  #intro.fora { opacity: 0; visibility: hidden; }
+  .flash { position: absolute; width: 320px; height: 320px; margin: -160px 0 0 -160px; border-radius: 50%; background: radial-gradient(circle, #fff 0, rgba(255, 255, 255, .7) 12%, rgba(255, 240, 245, .15) 40%, transparent 70%); opacity: 0; pointer-events: none; }
+  .flash.on { animation: flash .45s ease-out; }
+  @keyframes flash { 0% { opacity: 1; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.5); } }
+  .clarao { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  .clarao.on { animation: clarao .7s ease-out; }
+  @keyframes clarao { 0% { opacity: .95; } 100% { opacity: 0; } }
+  .linha { position: absolute; left: 24px; right: 24px; text-align: center; font: italic 400 30px/1.25 var(--bod); opacity: 0; transform: translateY(10px); transition: opacity .8s, transform .8s; }
+  .linha.on { opacity: 1; transform: none; }
+  .linha small { display: block; font: 500 10px var(--txt); letter-spacing: 5px; text-transform: uppercase; font-style: normal; color: #e7a3b5; margin-bottom: 12px; }
+  .capa-voa { position: absolute; width: 74vw; max-width: 330px; aspect-ratio: 3/4; background: #000 url("../assets/foto1.jpg") center 20% / cover; box-shadow: 0 40px 80px rgba(0, 0, 0, .8); transform: translateY(120vh) rotate(-12deg) rotateX(30deg); transition: transform 1.6s cubic-bezier(.2, .9, .2, 1); display: flex; justify-content: center; }
+  .capa-voa.on { transform: rotate(-3deg); }
+  .capa-voa b { font: 900 74px/1 var(--bod); color: #fff; letter-spacing: -2px; margin-top: 10px; }
+  .pular-i { position: absolute; top: 18px; right: 18px; border: 1px solid rgba(255, 255, 255, .4); background: none; color: #fff; padding: 7px 14px; border-radius: 999px; font-size: 11px; letter-spacing: 1px; z-index: 3; }
+
+  /* REVISTA */
+  .progresso { position: fixed; top: 0; left: 0; height: 3px; background: var(--cor); z-index: 30; transition: width .4s; }
+  .revista { display: flex; height: 100svh; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .revista::-webkit-scrollbar { display: none; }
+  .pag { flex: 0 0 100vw; height: 100svh; scroll-snap-align: start; overflow-y: auto; position: relative; background: #f8f4f1; padding: 54px 24px 100px; }
+  .pag > * { max-width: 480px; margin-left: auto; margin-right: auto; }
+  .folio { position: absolute; top: 20px; left: 24px; right: 24px; display: flex; justify-content: space-between; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; opacity: .55; max-width: none; }
+  .sec { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--cor); margin: 6px auto 8px; display: flex; align-items: center; gap: 10px; }
+  .sec::after { content: ""; flex: 1; height: 1px; background: var(--borda); }
+  .h { font: 700 44px/1 var(--bod); letter-spacing: -1px; margin-bottom: 20px; }
+  .h em { font-weight: 400; font-style: italic; color: var(--cor); }
+  .texto { font: 400 19px/1.6 var(--serif); }
+  .texto p { margin-bottom: 14px; }
+  .capitular::first-letter { font: 900 64px/0.8 var(--bod); float: left; margin: 6px 10px 0 0; color: var(--cor); }
+
+  /* capa */
+  .capa { padding: 0; color: #fff; background: #000; }
+  .capa img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; animation: zoom 16s ease-in-out infinite alternate; }
+  @keyframes zoom { to { transform: scale(1.08); } }
+  .capa::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.3), transparent 25%, transparent 50%, rgba(25,6,14,.88)); }
+  .capa-c { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; padding: 22px 20px 26px; max-width: 520px; }
+  .mast { font: 900 clamp(70px, 22vw, 120px)/0.82 var(--bod); letter-spacing: -3px; text-align: center; }
+  .mast-sub { display: flex; justify-content: space-between; font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase; border-top: 1px solid rgba(255,255,255,.7); border-bottom: 1px solid rgba(255,255,255,.7); padding: 6px 0; margin-top: 8px; }
+  .lado { position: absolute; left: 20px; top: 46%; width: 44%; font: 700 15px/1.2 var(--bod); z-index: 2; text-shadow: 0 2px 10px rgba(0,0,0,.4); }
+  .lado span { display: block; font: 500 9px var(--txt); letter-spacing: 2px; text-transform: uppercase; color: #ffc9d6; margin-bottom: 3px; }
+  .lado p { margin-bottom: 14px; }
+  .chamadas { margin-top: auto; }
+  .pill { display: inline-block; background: var(--cor); padding: 5px 10px; font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; }
+  .capa h1 { font: 900 56px/0.92 var(--bod); margin: 10px 0 6px; letter-spacing: -1px; }
+  .capa h1 em { font: 400 60px var(--script); color: #ffd3de; letter-spacing: 0; }
+  .capa .linha-c { font: italic 400 19px var(--bod); opacity: .95; }
+  .abrir { width: 100%; margin-top: 18px; padding: 15px; border: 1px solid #fff; background: rgba(255,255,255,.12); color: #fff; letter-spacing: 3px; text-transform: uppercase; font-size: 12px; backdrop-filter: blur(6px); }
+  .codigo { display: flex; align-items: flex-end; gap: 10px; margin-top: 14px; font-size: 9px; letter-spacing: 2px; }
+  .codigo i { width: 70px; height: 26px; background: repeating-linear-gradient(90deg, #fff 0 2px, transparent 2px 3px, #fff 3px 4px, transparent 4px 7px); }
+
+  /* sumário */
+  .sum-top { display: flex; align-items: flex-end; gap: 14px; margin-bottom: 18px; }
+  .num15 { font: 900 150px/0.75 var(--bod); color: transparent; -webkit-text-stroke: 1.5px var(--tx); letter-spacing: -6px; }
+  .sum-top p { font: italic 400 20px/1.3 var(--bod); padding-bottom: 8px; }
+  .sumario { list-style: none; border-top: 2px solid var(--tx); }
+  .sumario li { border-bottom: 1px solid var(--borda); }
+  .sumario button { width: 100%; display: flex; align-items: baseline; gap: 14px; padding: 15px 2px; border: 0; background: none; text-align: left; }
+  .sumario b { font: 700 26px var(--bod); color: var(--cor); width: 40px; }
+  .sumario span { flex: 1; font: 500 18px var(--bod); }
+  .sumario small { display: block; font: italic 15px var(--serif); opacity: .7; }
+
+  .retrato { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: top; margin-bottom: 8px; }
+  .legenda { font: italic 13px var(--serif); opacity: .7; margin-bottom: 18px; }
+  .ass { font: 400 52px var(--script); color: var(--cor); }
+  .qa { margin-bottom: 18px; }
+  .qa b { display: block; font: 700 13px var(--txt); letter-spacing: 1px; text-transform: uppercase; color: var(--cor); margin-bottom: 4px; }
+  .qa p { font: 400 19px/1.5 var(--serif); }
+  .destaque { font: italic 400 30px/1.2 var(--bod); margin: 26px 0; padding: 18px 0; border-top: 2px solid var(--tx); border-bottom: 1px solid var(--tx); text-align: center; }
+  .destaque::before { content: "“"; display: block; font: 900 70px/0.6 var(--bod); color: var(--cor); }
+  .numeros { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--borda); border: 1px solid var(--borda); margin-top: 10px; }
+  .numeros div { background: #f8f4f1; padding: 16px 12px; }
+  .numeros b { display: block; font: 900 40px/1 var(--bod); color: var(--cor); }
+  .numeros span { font-size: 12px; line-height: 1.4; }
+  .box { border: 1px solid var(--borda); background: #fff; padding: 24px 18px; margin-bottom: 18px; }
+  .dica { background: #f3e3e8; padding: 16px; font-size: 13px; line-height: 1.6; margin-top: 18px; }
+  .dica b { color: var(--cor); letter-spacing: 2px; text-transform: uppercase; font-size: 11px; }
+  .cv-count-u { border-radius: 0; background: #fff; }
+  .cv-count-u b { font-family: var(--bod); font-weight: 700; }
+  .cv-gift, .cv-livre, .cv-campo input, .cv-campo select, .cv-campo textarea, .cv-op, .cv-gift-bt { border-radius: 0; }
+  .cv-filtro.on { background: var(--tx); }
+  .cv-btn { border-radius: 0; }
+  .cv-gal-i { border-radius: 0; }
+
+  .nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 12px 70px 16px; background: linear-gradient(0deg, rgba(248,244,241,.96), rgba(248,244,241,0)); pointer-events: none; transition: opacity .5s; }
+  .nav.na-capa { opacity: 0; }
+  .nav button { pointer-events: auto; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #d9c6cc; background: #fff; color: var(--tx); font-size: 18px; }
+  .nav span { font: 500 11px var(--txt); letter-spacing: 3px; min-width: 64px; text-align: center; }
+  .cv-sac-bt { bottom: 70px; }
+  .cv-music { bottom: 70px; }
+</style>
+</head>
+<body data-musica="../assets/musica.mp3">
+
+<div id="intro" aria-hidden="true">
+  <button class="pular-i" id="pularIntro">Pular ›</button>
+  <div class="clarao" id="clarao"></div>
+  <p class="linha" id="l1"><small>Fevereiro de 2027</small>A edição mais esperada do ano…</p>
+  <p class="linha" id="l2"><small>Exclusivo</small>…tem uma estrela na capa.</p>
+  <div class="capa-voa" id="capaVoa"><b>BLOOM</b></div>
+</div>
+
+<div class="progresso" id="prog"></div>
+<div class="revista" id="rev">
+  <!-- 0 CAPA -->
+  <article class="pag capa">
+    <img src="../assets/foto1.jpg" alt="Laura na capa">
+    <div class="capa-c">
+      <div class="mast">BLOOM</div>
+      <div class="mast-sub"><span>Edição especial</span><span>Nº 15</span><span>Fev · 2027</span></div>
+      <div class="lado">
+        <p><span>Moda</span>O guia do dress code da festa</p>
+        <p><span>Agenda</span>14.02, a partir das 12h30</p>
+        <p><span>Wishlist</span>Os mimos que ela ama</p>
+      </div>
+      <div class="chamadas">
+        <span class="pill" data-para="Exclusivo para {nome}" data-sem="Exclusivo"></span>
+        <h1>LAURA <em>Glis</em></h1>
+        <p class="linha-c">Os 15 anos mais esperados do ano</p>
+        <button class="abrir" id="abrir" type="button">Abrir a revista ›</button>
+        <div class="codigo"><i></i><span>Convidado VIP · sua presença é o preço</span></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 1 SUMÁRIO -->
+  <article class="pag">
+    <div class="folio"><span>Bloom</span><span>Sumário · 02</span></div>
+    <div class="sum-top"><div class="num15">15</div><p>anos, uma festa e todos os detalhes nesta edição</p></div>
+    <ul class="sumario" id="sumario">
+      <li><button data-ir="2"><b>03</b><span>Carta da aniversariante<small>um recado especial para você</small></span></button></li>
+      <li><button data-ir="3"><b>04</b><span>Entrevista exclusiva<small>tudo sobre o grande dia</small></span></button></li>
+      <li><button data-ir="4"><b>05</b><span>Ensaio<small>as fotos da edição</small></span></button></li>
+      <li><button data-ir="5"><b>06</b><span>Moda<small>o guia do dress code</small></span></button></li>
+      <li><button data-ir="6"><b>07</b><span>Agenda<small>programação, contagem e local</small></span></button></li>
+      <li><button data-ir="7"><b>08</b><span>Wishlist<small>a vitrine de presentes</small></span></button></li>
+      <li><button data-ir="8"><b>09</b><span>Assinatura VIP<small>confirme sua presença</small></span></button></li>
+    </ul>
+  </article>
+
+  <!-- 2 CARTA -->
+  <article class="pag">
+    <div class="folio"><span>Bloom</span><span>Editorial · 03</span></div>
+    <p class="sec">Editorial</p>
+    <h2 class="h">Querido <em>convidado</em></h2>
+    <img class="retrato" src="../assets/foto2.jpg" alt="Laura">
+    <p class="legenda">Laura, fotografada no jardim para esta edição.</p>
+    <div class="texto">
+      <p class="capitular">Quinze anos passam rápido demais. Parece que foi ontem que eu brincava no quintal, e agora estou aqui, prestes a viver um dos dias mais especiais da minha vida.</p>
+      <p>Preparei tudo com muito carinho: flores, música, sol e as pessoas que eu mais amo. E você é uma delas.</p>
+      <p>Folheie esta edição, descubra todos os detalhes e, por favor, não falte!</p>
+    </div>
+    <p class="ass">Laura</p>
+  </article>
+
+  <!-- 3 ENTREVISTA -->
+  <article class="pag">
+    <div class="folio"><span>Bloom</span><span>Entrevista · 04</span></div>
+    <p class="sec">Entrevista exclusiva</p>
+    <h2 class="h">Tudo sobre <em>o grande dia</em></h2>
+    <div class="qa"><b>Bloom: Quando acontece a festa?</b><p><span data-c="dataTexto"></span>, <span data-c="horario"></span>. Vai ser de dia, com muito sol e flores!</p></div>
+    <div class="qa"><b>Bloom: E onde vai ser?</b><p>Na <span data-c="local"></span>. O endereço completo está na página da agenda.</p></div>
+    <p class="destaque">Quero olhar em volta e ver todo mundo que faz parte da minha história.</p>
+    <div class="qa"><b>Bloom: Qual é o tema?</b><p>Rosa com flores, do jeitinho que eu sempre sonhei.</p></div>
+    <div class="qa"><b>Bloom: Um recado para os convidados?</b><p>Venham com o coração leve e prontos para dançar!</p></div>
+    <p class="sec" style="margin-top:24px">A festa em números</p>
+    <div class="numeros">
+      <div><b>15</b><span>primaveras celebradas</span></div>
+      <div><b>1</b><span>valsa para guardar na memória</span></div>
+      <div><b>6h</b><span>de festa até o pôr do sol</span></div>
+      <div><b>∞</b><span>fotos para o álbum</span></div>
+    </div>
+  </article>
+
+  <!-- 4 ENSAIO -->
+  <article class="pag">
+    <div class="folio"><span>Bloom</span><span>Ensaio · 05</span></div>
+    <p class="sec">Ensaio</p>
+    <h2 class="h">Em <em>flor</em></h2>
+    <div data-bloco="galeria" data-fotos="foto1,foto3,foto2,foto4,rosas,rosa1"></div>
+    <p class="legenda" style="margin-top:12px">Toque nas fotos para ver em tela cheia.</p>
+  </article>
+
+  <!-- 5 MODA -->
+  <article class="pag">
+    <div class="folio"><span>Bloom</span><span>Moda · 06</span></div>
+    <p class="sec">Guia de estilo</p>
+    <h2 class="h">Dress <em>code</em></h2>
+    <div class="box" data-bloco="dresscode"></div>
+    <div class="dica"><b>Dica Bloom</b><br>Festa de dia e ao ar livre: aposte em tecidos leves, flores no look e sapatos confortáveis para a grama.</div>
+  </article>
+
+  <!-- 6 AGENDA -->
+  <article class="pag">
+    <div class="folio"><span>Bloom</span><span>Agenda · 07</span></div>
+    <p class="sec">Anote na agenda</p>
+    <h2 class="h">Contagem <em>regressiva</em></h2>
+    <div data-bloco="contagem"></div>
+    <p class="sec" style="margin-top:30px">Programação</p>
+    <div data-bloco="cronograma"></div>
+    <div class="box" style="margin-top:20px" data-bloco="local"></div>
+  </article>
+
+  <!-- 7 WISHLIST -->
+  <article class="pag">
+    <div class="folio"><span>Bloom</span><span>Wishlist · 08</span></div>
+    <p class="sec">Wishlist</p>
+    <h2 class="h">Os mimos <em>da Laura</em></h2>
+    <div data-bloco="presentes"></div>
+  </article>
+
+  <!-- 8 RSVP -->
+  <article class="pag">
+    <div class="folio"><span>Bloom</span><span>Assinatura · 09</span></div>
+    <p class="sec">Assinatura VIP</p>
+    <h2 class="h">Confirme sua <em>presença</em></h2>
+    <div class="box" data-bloco="rsvp"></div>
+    <div class="cv-btns" data-bloco="compartilhar"></div>
+    <p class="assinatura">Convite digital · Sales Soluções</p>
+  </article>
+</div>
+
+<nav class="nav na-capa" id="nav">
+  <button id="ant" type="button" aria-label="Página anterior">‹</button>
+  <span id="pg">1 / 9</span>
+  <button id="prox" type="button" aria-label="Próxima página">›</button>
+</nav>
+<script src="app.js" defer></script>
+</body>
+</html>

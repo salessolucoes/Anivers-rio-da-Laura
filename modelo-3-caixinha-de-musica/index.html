@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6dfe4">
+<meta property="og:title" content="Você está convidado(a) · 15 anos de Laura Glis">
+<meta property="og:description" content="14 de fevereiro de 2027 · Chácara Lima · a partir das 12h30">
+<link rel="icon" href="data:,">
+<title>15 anos de Laura Glis</title>
+<link rel="stylesheet" href="../css/fontes.css">
+<link rel="stylesheet" href="../css/base.css">
+<script src="../js/config.js" defer></script>
+<script src="../js/vendor/qrcode.js" defer></script>
+<script src="../js/base.js" defer></script>
+<style>
+  :root { --cor: #eaa9bb; --cor2: #d8b672; --tx: #f5e8ec; --card: rgba(255, 255, 255, .045); --borda: rgba(216, 182, 114, .28);
+          --ing-f1: #2b1321; --ing-f2: #12070c; --ing-tx: #f5e8ec; --ing-cor: #eaa9bb; }
+  body { background: #170a11; }
+  body.travado { overflow: hidden; height: 100svh; }
+  .ouro { background: linear-gradient(110deg, #9a7536 0%, #f2dca0 25%, #b98f48 45%, #fbefc6 60%, #a9823f 80%, #ecd393 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: foil 5s ease-in-out infinite alternate; }
+  @keyframes foil { to { background-position: 100% 0; } }
+  .poeira { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .poeira i { position: absolute; bottom: -10px; width: 3px; height: 3px; border-radius: 50%; background: #f3d98f; box-shadow: 0 0 6px 1px rgba(243, 217, 143, .8); animation: sobe linear infinite; opacity: 0; }
+  @keyframes sobe { 10% { opacity: 1; } 90% { opacity: .8; } to { transform: translateY(-105svh) translateX(30px); opacity: 0; } }
+
+  /* desafio: dar corda */
+  .dsf { --dsf-bg: radial-gradient(circle at 50% 30%, #3b1a2b, #12070c 75%); --dsf-tx: #f5e8ec; --dsf-ac: #d8b672; }
+  .corda { width: 230px; height: 230px; touch-action: none; cursor: grab; }
+  .corda svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .chave { transition: transform .08s linear; transform-origin: 115px 115px; }
+  .corda-dica { position: absolute; inset: 0; pointer-events: none; animation: gira 3s linear infinite; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+
+  /* cena da caixinha */
+  #cena { position: fixed; inset: 0; z-index: 50; background: radial-gradient(ellipse 80% 60% at 50% 38%, #4a2236 0%, #1d0c15 60%, #0d0509 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; transition: opacity 1.4s, visibility 1.4s; }
+  #cena.saiu { opacity: 0; visibility: hidden; }
+  .luz { position: absolute; top: -10%; left: 50%; width: 520px; height: 120%; margin-left: -260px; background: radial-gradient(ellipse at 50% 0%, rgba(255, 220, 230, .18), transparent 60%); clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); pointer-events: none; }
+  .titulo-cena { position: relative; z-index: 3; text-align: center; min-height: 150px; }
+  .titulo-cena small { font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: var(--cor2); opacity: .9; }
+  .titulo-cena h1 { font: 400 84px/1 var(--script); margin-top: 6px; opacity: 0; transform: translateY(14px); transition: 1.4s 1.4s; }
+  .titulo-cena p { font: italic 400 19px var(--serif); color: #f0d9e0; opacity: 0; transition: 1.2s 2.2s; }
+  .aberta .titulo-cena h1, .aberta .titulo-cena p { opacity: 1; transform: none; }
+  .palco { position: relative; width: 300px; height: 330px; perspective: 900px; perspective-origin: 50% -40%; margin-top: 6px; }
+  .bailarina { position: absolute; left: 50%; bottom: 120px; width: 150px; margin-left: -75px; z-index: 1; transform: translateY(90px) scale(.6); opacity: 0; transition: transform 2s cubic-bezier(.2, .8, .2, 1) .5s, opacity 1.2s .5s; }
+  .aberta .bailarina { transform: none; opacity: 1; }
+  .bailarina .gira { width: 150px; height: 150px; border-radius: 50%; overflow: hidden; animation: girar 9s linear infinite; box-shadow: 0 0 60px 10px rgba(255, 200, 215, .25); }
+  .bailarina img { width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); }
+  @keyframes girar { 0% { transform: rotateY(0); } 100% { transform: rotateY(360deg); } }
+  .pedestal { width: 26px; height: 40px; margin: -8px auto 0; background: linear-gradient(90deg, #8a6a2c, #f2dca0, #9a7536); clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); }
+  .caixa { position: absolute; left: 10px; right: 10px; bottom: 30px; height: 120px; transform-style: preserve-3d; }
+  .frente { position: absolute; inset: 0; border-radius: 6px 6px 10px 10px; background: linear-gradient(180deg, #e7a3b6 0%, #c9718c 55%, #a9506d 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 -10px 20px rgba(80, 10, 30, .35), 0 30px 40px -10px rgba(0, 0, 0, .7); z-index: 3; }
+  .frente::before { content: ""; position: absolute; inset: 10px; border: 1.5px solid rgba(242, 220, 160, .85); border-radius: 4px; box-shadow: inset 0 0 0 4px rgba(242, 220, 160, .18); }
+  .frente::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 12px; background: linear-gradient(90deg, #8a6a2c, #f2dca0 30%, #b98f48 60%, #f2dca0 85%, #8a6a2c); border-radius: 0 0 8px 8px; }
+  .placa { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 86px; height: 56px; border-radius: 50%; background: radial-gradient(circle at 40% 30%, #fbefc6, #b98f48 70%, #8a6a2c); display: flex; align-items: center; justify-content: center; font: 400 34px var(--script); color: #5b3b14; box-shadow: 0 3px 8px rgba(0, 0, 0, .35); }
+  .tampa { position: absolute; left: -4px; right: -4px; top: -150px; height: 150px; transform-origin: bottom center; transform: translateZ(-150px) rotateX(-90deg); transition: transform 2s cubic-bezier(.55, 0, .25, 1); transform-style: preserve-3d; }
+  .interior { position: absolute; left: 0; right: 0; top: 0; height: 150px; transform-origin: top center; transform: rotateX(-90deg); background: radial-gradient(ellipse at 50% 40%, #7a2f4c, #3a1224); }
+  .tampa > div { position: absolute; inset: 0; border-radius: 8px; backface-visibility: hidden; }
+  .tampa-fora { background: linear-gradient(0deg, #d98aa1, #b65c7a); box-shadow: inset 0 0 0 10px rgba(255,255,255,.05); transform: rotateX(180deg); }
+  .tampa-fora::after { content: "L"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 400 70px var(--script); color: rgba(242, 220, 160, .9); }
+  .tampa-fora::before { content: ""; position: absolute; inset: 14px; border: 1.5px solid rgba(242, 220, 160, .8); border-radius: 6px; }
+  .tampa-dentro { background: linear-gradient(160deg, #fdf3f5 0%, #c9b8c4 35%, #fff 50%, #b9a6b5 70%, #e9dde3 100%); border: 8px solid #b65c7a; box-shadow: inset 0 0 0 2px #f2dca0; }
+  .aberta .tampa { transform: translateZ(-150px) rotateX(-6deg); }
+  .toque { position: relative; z-index: 3; margin-top: 18px; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--cor2); animation: pisca 1.8s infinite; }
+  @keyframes pisca { 50% { opacity: .3; } }
+  .aberta .toque { display: none; }
+  .ler { position: relative; z-index: 3; margin-top: 18px; opacity: 0; pointer-events: none; transition: opacity 1s 3.4s; border-color: var(--cor2) !important; color: var(--cor2) !important; }
+  .aberta .ler { opacity: 1; pointer-events: auto; }
+
+  /* página */
+  main { max-width: 520px; margin: 0 auto; position: relative; }
+  .hero { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 50px 24px; position: relative; }
+  .halo { width: 170px; height: 170px; border-radius: 50%; overflow: hidden; margin-bottom: 18px; box-shadow: 0 0 80px 20px rgba(234, 169, 187, .22), 0 0 0 1px var(--borda), 0 0 0 10px rgba(216, 182, 114, .05); animation: rodar 60s linear infinite; }
+  @keyframes rodar { to { transform: rotate(360deg); } }
+  .halo img { width: 100%; height: 100%; object-fit: cover; }
+  .para { font: italic 500 20px var(--serif); color: var(--cor); }
+  .pre { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; opacity: .8; margin-top: 4px; }
+  .nome { font: 400 112px/1 var(--script); margin: 10px 0 0; }
+  .sob { font: 500 14px var(--tit); letter-spacing: 12px; text-transform: uppercase; margin-left: 12px; color: var(--cor2); }
+  .pauta { width: 260px; margin: 26px auto 18px; }
+  .data { font: 400 26px var(--tit); letter-spacing: 6px; }
+  .data-sub { font: italic 400 19px var(--serif); opacity: .85; margin-top: 4px; }
+  section { padding: 60px 24px; text-align: center; }
+  .cab { margin-bottom: 28px; }
+  .cab small { display: block; font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--cor2); }
+  .cab h2 { font: 400 54px/1.1 var(--script); margin-top: 4px; }
+  .cab svg { width: 150px; margin-top: 10px; }
+  .card { background: var(--card); border: 1px solid var(--borda); border-radius: 6px; padding: 30px 22px; position: relative; }
+  .card::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(216, 182, 114, .14); pointer-events: none; border-radius: 3px; }
+  .verso { font: italic 400 22px/1.6 var(--serif); }
+  .cv-count-u { background: rgba(255, 255, 255, .04); border-radius: 6px; }
+  .cv-count-u b { color: var(--cor2); }
+  .cv-crono-i::before { box-shadow: 0 0 0 4px #170a11; }
+  .cv-crono-h { color: var(--cor2); }
+  .cv-campo input, .cv-campo select, .cv-campo textarea, .cv-livre input { background: rgba(255, 255, 255, .06); color: #fff; border-color: rgba(216, 182, 114, .3); }
+  .cv-campo select option { color: #222; }
+  .cv-op { background: rgba(255, 255, 255, .04); }
+  .cv-filtro.on { background: var(--cor2); border-color: var(--cor2); color: #2a1220; }
+  .cv-gift-ic { background: rgba(216, 182, 114, .1); color: var(--cor2); }
+  .cv-chip { color: #333; }
+  .cv-look path[stroke] { stroke: #f0dde3; }
+  .cv-sac-bt { background: var(--cor2); color: #2a1220; }
+</style>
+</head>
+<body class="travado" data-musica="../assets/musica.mp3">
+
+<div id="cena">
+  <div class="luz"></div>
+  <div class="poeira" id="poeira"></div>
+  <div class="titulo-cena">
+    <small data-para="Para {nome}" data-sem="Uma melodia de 15 anos"></small>
+    <h1 class="ouro">Laura</h1>
+    <p>uma melodia de quinze primaveras</p>
+  </div>
+  <div class="palco" id="palco" role="button" tabindex="0" aria-label="Abrir a caixinha de música">
+    <div class="caixa"><div class="interior"></div><div class="tampa"><div class="tampa-dentro"></div><div class="tampa-fora"></div></div></div>
+    <div class="bailarina"><div class="gira"><img src="../assets/rosa1.jpg" alt=""></div><div class="pedestal"></div></div>
+    <div class="caixa"><div class="frente"><div class="placa">L</div></div></div>
+  </div>
+  <p class="toque">toque para abrir a caixinha</p>
+  <button class="cv-btn ler" id="ler" type="button">Abrir o convite ›</button>
+</div>
+
+<main>
+  <div class="poeira" id="poeira2"></div>
+  <div class="hero">
+    <div class="halo"><img src="../assets/rosa2.jpg" alt=""></div>
+    <p class="para" data-para="{nome},"></p>
+    <p class="pre">você é convidado(a) para os 15 anos de</p>
+    <h1 class="nome ouro">Laura</h1>
+    <p class="sob">Glis</p>
+    <svg class="pauta" viewBox="0 0 260 40" aria-hidden="true">
+      <g stroke="#d8b672" stroke-opacity=".5" stroke-width=".7"><path d="M0 8h260M0 15h260M0 22h260M0 29h260M0 36h260"/></g>
+      <g fill="#eaa9bb"><ellipse cx="62" cy="29" rx="4.2" ry="3.2" transform="rotate(-20 62 29)"/><ellipse cx="96" cy="22" rx="4.2" ry="3.2" transform="rotate(-20 96 22)"/><ellipse cx="130" cy="15" rx="4.2" ry="3.2" transform="rotate(-20 130 15)"/><ellipse cx="164" cy="22" rx="4.2" ry="3.2" transform="rotate(-20 164 22)"/><ellipse cx="198" cy="11.5" rx="4.2" ry="3.2" transform="rotate(-20 198 11.5)"/></g>
+      <g stroke="#eaa9bb" stroke-width="1"><path d="M66 28V6M100 21V0M134 14V-6M168 21V0M202 10V-10"/></g>
+    </svg>
+    <p class="data">14 · 02 · 2027</p>
+    <p class="data-sub">Domingo, a partir das 12h30</p>
+  </div>
+
+  <section>
+    <div class="card rv"><p class="verso">“<span data-c="frase"></span>”</p></div>
+  </section>
+
+  <section>
+    <div class="cab rv"><small>Até o primeiro acorde</small><h2 class="ouro">Faltam</h2></div>
+    <div class="rv" data-bloco="contagem"></div>
+  </section>
+
+  <section>
+    <div class="cab rv"><small>Programa da tarde</small><h2 class="ouro">Repertório</h2></div>
+    <div data-bloco="cronograma"></div>
+  </section>
+
+  <section>
+    <div class="cab rv"><small>O palco da festa</small><h2 class="ouro">Onde</h2></div>
+    <div class="card rv" data-bloco="local"></div>
+  </section>
+
+  <section>
+    <div class="cab rv"><small>Como se vestir</small><h2 class="ouro">Dress code</h2></div>
+    <div class="card rv" data-bloco="dresscode"></div>
+  </section>
+
+  <section>
+    <div class="cab rv"><small>Vitrine de mimos</small><h2 class="ouro">Presentes</h2></div>
+    <div class="rv" data-bloco="presentes"></div>
+  </section>
+
+  <section>
+    <div class="cab rv"><small>Tire suas dúvidas</small><h2 class="ouro">Perguntas</h2></div>
+    <div class="rv" data-bloco="faq"></div>
+  </section>
+
+  <section>
+    <div class="cab rv"><small>Seu lugar na plateia</small><h2 class="ouro">Confirme</h2></div>
+    <div class="card rv" data-bloco="rsvp"></div>
+    <div class="cv-btns rv" data-bloco="compartilhar"></div>
+  </section>
+  <p class="assinatura">Convite digital · Sales Soluções</p>
+</main>
+<script src="app.js" defer></script>
+</body>
+</html>

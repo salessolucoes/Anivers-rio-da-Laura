@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6dfe4">
+<meta property="og:title" content="Você está convidado(a) · 15 anos de Laura Glis">
+<meta property="og:description" content="14 de fevereiro de 2027 · Chácara Lima · a partir das 12h30">
+<link rel="icon" href="data:,">
+<title>15 anos de Laura Glis</title>
+<link rel="stylesheet" href="../css/fontes.css">
+<link rel="stylesheet" href="../css/base.css">
+<script src="../js/config.js" defer></script>
+<script src="../js/vendor/qrcode.js" defer></script>
+<script src="../js/base.js" defer></script>
+<style>
+  :root { --cor: #b06d78; --cor2: #b8925a; --tx: #5e4146; --card: rgba(255, 255, 255, .55); --borda: rgba(176, 109, 120, .3); }
+  body { background: #f6ebe7; }
+  body.travado { overflow: hidden; height: 100svh; }
+
+  /* CORTINA */
+  .cortina { position: fixed; top: 0; bottom: 0; width: 51%; z-index: 50; transition: transform 2.2s cubic-bezier(.7, 0, .2, 1);
+    background: repeating-linear-gradient(90deg, #e9b9c2 0, #f6d4da 18px, #dca1ad 36px, #efc4cc 54px, #e9b9c2 72px);
+    box-shadow: inset 0 -80px 120px -40px rgba(120, 40, 60, .35); }
+  .cortina.e { left: 0; transform-origin: left; } .cortina.d { right: 0; }
+  .aberta .cortina.e { transform: translateX(-100%); } .aberta .cortina.d { transform: translateX(100%); }
+  .cortina::after { content: ""; position: absolute; top: 0; height: 60px; left: 0; right: 0; background: linear-gradient(#b8925a, #e7cf98 50%, #a07a40); clip-path: polygon(0 0, 100% 0, 100% 40%, 92% 100%, 84% 40%, 76% 100%, 68% 40%, 60% 100%, 52% 40%, 44% 100%, 36% 40%, 28% 100%, 20% 40%, 12% 100%, 4% 40%, 0 70%); }
+  .meio { position: fixed; inset: 0; z-index: 51; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; transition: opacity .8s; pointer-events: none; }
+  .aberta .meio { opacity: 0; }
+  .mono { width: 150px; height: 150px; border-radius: 50%; background: #fbf3f1; border: 2px solid var(--cor2); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 8px rgba(251, 243, 241, .6), 0 20px 40px rgba(120, 40, 60, .35); font: italic 500 54px var(--tit); color: var(--cor); }
+  .mono span { font: 400 30px var(--script); color: var(--cor2); margin: 0 2px; }
+  .cv-crono-i::before { box-shadow: 0 0 0 4px #f6ebe7; }
+  .trilho { pointer-events: auto; position: relative; width: min(80vw, 320px); height: 62px; border-radius: 999px; background: rgba(251, 243, 241, .85); border: 1px solid rgba(184, 146, 90, .6); display: flex; align-items: center; justify-content: center; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--cor); touch-action: none; box-shadow: 0 10px 30px rgba(120, 40, 60, .25); }
+  .trilho em { font-style: normal; animation: pisca 1.8s infinite; padding-left: 40px; }
+  @keyframes pisca { 50% { opacity: .35; } }
+  .knob { position: absolute; left: 5px; top: 5px; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, #c98b95, #a45f6b); color: #fff; font-size: 20px; display: flex; align-items: center; justify-content: center; cursor: grab; box-shadow: 0 4px 12px rgba(0, 0, 0, .25); }
+
+  /* PÁGINA */
+  main { max-width: 500px; margin: 0 auto; }
+  .topo { position: relative; height: 62svh; overflow: hidden; }
+  .topo img, .topo video { width: 100%; height: 100%; object-fit: cover; }
+  .topo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(246, 235, 231, 0) 40%, #f6ebe7); }
+  .titulo { text-align: center; margin-top: -120px; position: relative; padding: 0 20px; }
+  .xv { font: 400 120px/1 var(--tit); color: transparent; -webkit-text-stroke: 1px var(--cor2); letter-spacing: 8px; }
+  .titulo h1 { font: italic 500 64px/1 var(--tit); color: var(--cor); margin-top: -24px; }
+  .titulo h1 + p { font-size: 13px; letter-spacing: 10px; text-transform: uppercase; margin-top: 10px; }
+  .para-r { text-align: center; font: italic 500 20px var(--serif); color: var(--cor); margin-top: 26px; }
+  .frase { font: italic 400 21px/1.5 var(--serif); text-align: center; max-width: 330px; margin: 28px auto 0; }
+  section { padding: 46px 26px; text-align: center; }
+  .rot { font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: var(--cor2); margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+  .rot::before, .rot::after { content: ""; flex: 1; height: 1px; background: var(--borda); }
+  .lista { list-style: none; }
+  .lista li { display: flex; justify-content: space-between; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--borda); text-align: right; }
+  .lista li small { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; opacity: .7; text-align: left; padding-top: 4px; }
+  .lista li b { font: 500 18px var(--tit); }
+  .card { background: var(--card); border: 1px solid var(--borda); border-radius: 4px; padding: 26px 20px; }
+  .cv-count-u, .cv-pres-i, .cv-campo input, .cv-campo select, .cv-campo textarea, .cv-op { border-radius: 4px; }
+  .cv-btn { border-radius: 4px; }
+  .dsf { --dsf-bg: #f6ebe7; --dsf-ac: #b8925a; }
+  .memoria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: min(84vw, 310px); }
+  .carta-m { position: relative; aspect-ratio: .72; border: 0; background: none; perspective: 600px; }
+  .lado { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; backface-visibility: hidden; border-radius: 4px; transition: transform .6s cubic-bezier(.3, .8, .3, 1); }
+  .frente { background: linear-gradient(135deg, #e7b7c0, #c98b95); color: #fbf3f1; font: italic 500 22px var(--tit); border: 1px solid rgba(184, 146, 90, .6); box-shadow: inset 0 0 0 5px rgba(251, 243, 241, .25); }
+  .verso { background: #fbf3f1; border: 1px solid var(--borda); color: var(--cor); transform: rotateY(180deg); }
+  .verso .cv-ic { width: 34px; height: 34px; stroke-width: 1.1; }
+  .carta-m.vira .frente { transform: rotateY(-180deg); }
+  .carta-m.vira .verso { transform: rotateY(0); }
+  .carta-m.par .verso { border-color: var(--cor2); box-shadow: 0 0 0 3px rgba(184, 146, 90, .2); }
+</style>
+</head>
+<body class="travado" data-musica="../assets/musica.mp3">
+
+<div id="palco">
+  <div class="cortina e"></div><div class="cortina d"></div>
+  <div class="meio">
+    <div class="mono">L<span>&amp;</span>XV</div>
+    <div class="trilho" id="trilho"><em>deslize para abrir</em><div class="knob" id="knob">›</div></div>
+  </div>
+</div>
+
+<main>
+  <div class="topo"><video src="../assets/abertura.mp4" poster="../assets/rosas.jpg" autoplay muted loop playsinline></video></div>
+  <div class="titulo">
+    <div class="xv">XV</div>
+    <h1 data-c="primeiroNome"></h1>
+    <p>Glis</p>
+  </div>
+  <p class="para-r rv" data-para="{nome}, sua presença é muito especial."></p>
+  <p class="frase rv">“<span data-c="frase"></span>”</p>
+
+  <section>
+    <p class="rot rv">Detalhes</p>
+    <ul class="lista rv">
+      <li><small>Data</small><b data-c="dataTexto"></b></li>
+      <li><small>Horário</small><b data-c="horario"></b></li>
+      <li><small>Local</small><b data-c="local"></b></li>
+      <li><small>Traje</small><b data-c="traje"></b></li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="rot rv">Contagem</p>
+    <div class="rv" data-bloco="contagem"></div>
+  </section>
+
+  <section>
+    <p class="rot rv">Programação</p>
+    <div data-bloco="cronograma"></div>
+  </section>
+
+  <section>
+    <p class="rot rv">Localização</p>
+    <div class="card rv" data-bloco="local"></div>
+  </section>
+
+  <section>
+    <p class="rot rv">Presentes</p>
+    <div class="rv" data-bloco="presentes"></div>
+  </section>
+
+  <section>
+    <p class="rot rv">Dúvidas</p>
+    <div class="rv" data-bloco="faq"></div>
+  </section>
+
+  <section>
+    <p class="rot rv">Confirmação</p>
+    <div class="card rv" data-bloco="rsvp"></div>
+    <div class="cv-btns rv" data-bloco="compartilhar"></div>
+  </section>
+
+  <p class="assinatura">Convite digital · Sales Soluções</p>
+</main>
+<script src="app.js" defer></script>
+</body>
+</html>

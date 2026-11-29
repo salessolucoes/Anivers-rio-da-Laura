@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6dfe4">
+<meta property="og:title" content="Você está convidado(a) · 15 anos de Laura Glis">
+<meta property="og:description" content="14 de fevereiro de 2027 · Chácara Lima · a partir das 12h30">
+<link rel="icon" href="data:,">
+<title>15 anos de Laura Glis</title>
+<link rel="stylesheet" href="../css/fontes.css">
+<link rel="stylesheet" href="../css/base.css">
+<script src="../js/config.js" defer></script>
+<script src="../js/vendor/qrcode.js" defer></script>
+<script src="../js/base.js" defer></script>
+<style>
+  :root { --cor: #e7a3b5; --cor2: #d8b26e; --tx: #f3e6e9; --card: rgba(255, 255, 255, .05); --borda: rgba(231, 163, 181, .3); --ing-f1: #25141b; --ing-f2: #0b0809; --ing-tx: #f3e6e9; --ing-cor: #e7a3b5; }
+  body { background: #0b0809; }
+  body.travado { overflow: hidden; height: 100svh; }
+  .ouro { background: linear-gradient(100deg, #b88a3e, #f6dfa4 30%, #c99b4d 50%, #fbe8b8 70%, #b88a3e); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: brilho 4s linear infinite; }
+  @keyframes brilho { to { background-position: 200% center; } }
+
+  /* INTRO */
+  #intro { position: fixed; inset: 0; z-index: 60; background: radial-gradient(circle at 50% 40%, #2a1218, #0b0809 70%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; text-align: center; padding: 30px; transition: opacity .8s, visibility .8s; }
+  #intro.fora { opacity: 0; visibility: hidden; }
+  #intro small { letter-spacing: 6px; font-size: 11px; text-transform: uppercase; opacity: .7; }
+  #intro h1 { font: 400 54px var(--script); }
+  .play { width: 92px; height: 92px; border-radius: 50%; border: 1px solid var(--cor2); background: rgba(216, 178, 110, .08); color: var(--cor2); font-size: 30px; padding-left: 6px; animation: aura 2.2s infinite; }
+  @keyframes aura { 0% { box-shadow: 0 0 0 0 rgba(216, 178, 110, .45); } 100% { box-shadow: 0 0 0 30px rgba(216, 178, 110, 0); } }
+  .som { font-size: 12px; opacity: .6; }
+
+  /* FILME */
+  #filme { position: fixed; inset: 0; z-index: 55; background: #000; overflow: hidden; visibility: hidden; opacity: 0; transition: opacity 1.2s; }
+  #filme.on { visibility: visible; opacity: 1; }
+  #filme video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s; }
+  #filme video.vis { opacity: 1; }
+  .barra { position: absolute; left: 0; right: 0; height: 0; background: #000; z-index: 3; transition: height 1.2s ease; }
+  .barra.t { top: 0; } .barra.b { bottom: 0; }
+  #filme.on .barra { height: 9vh; }
+  .vinheta { position: absolute; inset: 0; z-index: 2; background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, .7)); }
+  .leg { position: absolute; z-index: 4; left: 8%; right: 8%; text-align: center; opacity: 0; transition: opacity 1.4s, transform 2.5s, filter 1.4s; transform: scale(.96); filter: blur(6px); }
+  .leg.vis { opacity: 1; transform: none; filter: none; }
+  .leg.frase { bottom: 18vh; font: italic 400 25px/1.4 var(--serif); color: #fff; text-shadow: 0 2px 16px rgba(0, 0, 0, .9); }
+  .leg.titulo { top: 50%; margin-top: -90px; }
+  .leg.titulo b { display: block; font: 900 64px/0.95 var(--tit); letter-spacing: 3px; text-shadow: 0 0 40px rgba(0, 0, 0, .5); }
+  .leg.titulo span { display: block; margin-top: 14px; color: #fff; font: 400 46px var(--script); text-shadow: 0 2px 20px #000; }
+  .leg.data { bottom: 16vh; color: #fff; font: 600 20px var(--tit); letter-spacing: 8px; text-shadow: 0 2px 14px #000; }
+  .pular { position: absolute; z-index: 6; right: 14px; top: calc(9vh + 12px); padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .4); background: rgba(0, 0, 0, .35); color: #fff; font-size: 12px; letter-spacing: 1px; }
+
+  /* PÁGINA */
+  main { max-width: 520px; margin: 0 auto; }
+  .poster { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding: 34px 22px 40px; text-align: center; overflow: hidden; }
+  .poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; animation: kenburns 18s ease-in-out infinite alternate; }
+  @keyframes kenburns { to { transform: scale(1.12) translateY(-2%); } }
+  .poster::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(11, 8, 9, .55) 0, transparent 25%, transparent 45%, rgba(11, 8, 9, .9) 75%, #0b0809); }
+  .poster .topo { font-size: 10px; letter-spacing: 5px; text-transform: uppercase; }
+  .poster h1 { font: 900 72px/0.9 var(--tit); letter-spacing: 2px; }
+  .poster .sub { font: 400 40px var(--script); color: #fff; margin-top: 6px; }
+  .creditos { font: 400 9.5px/1.7 var(--txt); letter-spacing: 1.6px; text-transform: uppercase; opacity: .8; margin-top: 18px; }
+  .creditos b { font-weight: 600; }
+  .breve { margin-top: 16px; font: 600 14px var(--tit); letter-spacing: 6px; color: var(--cor2); }
+
+  section { padding: 54px 22px; text-align: center; }
+  .rot { font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: var(--cor2); }
+  .tit { font: 700 34px var(--tit); margin: 8px 0 22px; }
+  .sinopse p { font: 400 20px/1.6 var(--serif); opacity: .92; }
+
+  .rolo { overflow: hidden; padding: 16px 0; background: #000; border-top: 12px dashed #1b1416; border-bottom: 12px dashed #1b1416; }
+  .rolo-trilho { display: flex; gap: 10px; width: max-content; animation: corre 22s linear infinite; }
+  .rolo img { width: 150px; height: 220px; object-fit: cover; border-radius: 4px; filter: sepia(.15) saturate(1.1); }
+  @keyframes corre { to { transform: translateX(-50%); } }
+
+  .ingresso { display: flex; border-radius: 18px; overflow: hidden; background: linear-gradient(135deg, #f7d5dd, #eab0bf); color: #4b2731; text-align: left; box-shadow: 0 30px 50px -25px rgba(231, 163, 181, .55); }
+  .ing-a { flex: 1; padding: 22px 18px; }
+  .ing-a small { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; opacity: .7; }
+  .ing-a h3 { font: 900 22px var(--tit); margin: 4px 0 12px; }
+  .ing-a dt { font-size: 8.5px; letter-spacing: 2.5px; text-transform: uppercase; opacity: .6; margin-top: 7px; } .ing-a dd { font: 600 14px var(--tit); }
+  .ing-b { width: 86px; border-left: 2px dashed rgba(75, 39, 49, .35); display: flex; align-items: center; justify-content: center; position: relative; }
+  .ing-b span { transform: rotate(-90deg); white-space: nowrap; font: 700 12px var(--tit); letter-spacing: 3px; }
+  .ing-b::before, .ing-b::after { content: ""; position: absolute; left: -12px; width: 22px; height: 22px; border-radius: 50%; background: #0b0809; }
+  .ing-b::before { top: -11px; } .ing-b::after { bottom: -11px; }
+  .card { background: var(--card); border: 1px solid var(--borda); border-radius: 22px; padding: 26px 20px; }
+  .cv-campo input, .cv-campo select, .cv-campo textarea { background: rgba(255, 255, 255, .06); color: #fff; }
+  .cv-campo select option { color: #222; }
+  .cv-op { background: rgba(255, 255, 255, .04); }
+  .rever { margin-top: 0; }
+  .cv-count-u { background: rgba(255,255,255,.04); }
+  .cv-crono-i::before { box-shadow: 0 0 0 4px #0b0809; }
+  .cv-filtro.on { background: var(--cor2); border-color: var(--cor2); color: #1a0e12; }
+  .cv-gift-ic { background: rgba(216,178,110,.1); color: var(--cor2); }
+  .cv-livre input { background: rgba(255,255,255,.06); color: #fff; }
+  .cv-look path[stroke] { stroke: #f0dde3; }
+  .cv-sac-bt { background: var(--cor2); color: #1a0e12; }
+  .cv-gal-i { border-radius: 2px; }
+  .dsf { --dsf-bg: radial-gradient(circle at 50% 35%, #2a1218, #0b0809 70%); --dsf-tx: #f3e6e9; --dsf-ac: #d8b26e; }
+  .raspa { width: 100%; height: 170px; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 50px -20px rgba(216, 178, 110, .45); }
+  .raspa-tk { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: linear-gradient(135deg, #f7d5dd, #eab0bf); color: #4b2731; border: 1px dashed rgba(75, 39, 49, .4); border-radius: 14px; }
+  .raspa-tk span { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; }
+  .raspa-tk b { font: 900 30px var(--tit); letter-spacing: 2px; }
+  .raspa canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; transition: opacity .8s; }
+</style>
+</head>
+<body class="travado" data-musica="../assets/musica.mp3">
+
+<div id="intro">
+  <small>Uma história em flor</small>
+  <h1 class="ouro">Laura · 15</h1>
+  <button class="play" id="play" aria-label="Assistir ao convite">▶</button>
+  <p class="som">Aumente o som e toque para assistir</p>
+</div>
+
+<div id="filme" aria-hidden="true">
+  <video id="v1" src="../assets/abertura.mp4" muted playsinline preload="auto"></video>
+  <video id="v2" src="../assets/jardim.mp4" muted playsinline preload="auto"></video>
+  <div class="vinheta"></div>
+  <div class="barra t"></div><div class="barra b"></div>
+  <p class="leg frase" id="l1">Em um jardim onde as rosas nunca dormem…</p>
+  <p class="leg frase" id="l2">…uma flor esperou quinze primaveras para desabrochar.</p>
+  <div class="leg titulo" id="l3"><b class="ouro">LAURA<br>GLIS</b><span>15 anos</span></div>
+  <p class="leg data" id="l4" data-c="dataCurta"></p>
+  <button class="pular" id="pular">Pular ›</button>
+</div>
+
+<main>
+  <div class="poster">
+    <img src="../assets/foto4.jpg" alt="Laura">
+    <p class="topo"><span data-para="Sessão reservada para {nome}" data-sem="Uma produção de amor · em cartaz"></span></p>
+    <div>
+      <h1 class="ouro">LAURA<br>GLIS</h1>
+      <p class="sub">15 anos</p>
+      <p class="creditos">Estrelando <b>Laura Glis</b> · com participação especial de <b>você</b><br>cenário <b>Chácara Lima</b> · figurino <b>tons de rosa</b> · trilha sonora <b>do coração</b></p>
+      <p class="breve">14 . 02 . 2027</p>
+    </div>
+  </div>
+
+  <section class="sinopse">
+    <p class="rot rv">Sinopse</p>
+    <h2 class="tit rv">O dia em que ela floresce</h2>
+    <p class="rv">Quinze anos atrás começou a história mais linda da família. Agora a protagonista vive o capítulo mais esperado: uma tarde de sol, flores, música e emoção.</p>
+    <p class="rv" style="margin-top:14px">Mas o roteiro só fica completo com <b>você</b> no elenco.</p>
+  </section>
+
+  <div class="rolo"><div class="rolo-trilho" id="trilho"></div></div>
+
+  <section>
+    <p class="rot rv">Sessão única</p>
+    <h2 class="tit rv">Seu ingresso</h2>
+    <div class="ingresso rv">
+      <div class="ing-a">
+        <small>Estreia · 15 anos</small>
+        <h3>Laura Glis</h3>
+        <dl><dt>Data</dt><dd data-c="dataTexto"></dd><dt>Horário</dt><dd data-c="horario"></dd><dt>Local</dt><dd data-c="local"></dd><dt>Traje</dt><dd data-c="traje"></dd></dl>
+      </div>
+      <div class="ing-b"><span data-para="VIP · {nome}" data-sem="VIP · ADMIT ONE"></span></div>
+    </div>
+    <div class="rv" style="margin-top:22px" data-bloco="local"></div>
+  </section>
+
+  <section>
+    <p class="rot rv">Contagem para a estreia</p>
+    <h2 class="tit rv">Faltam</h2>
+    <div class="rv" data-bloco="contagem"></div>
+  </section>
+
+  <section>
+    <p class="rot rv">Programação da sessão</p>
+    <h2 class="tit rv">Roteiro da tarde</h2>
+    <div data-bloco="cronograma"></div>
+  </section>
+
+  <section>
+    <p class="rot rv">Bastidores</p>
+    <h2 class="tit rv">Cenas da estreia</h2>
+    <div class="rv" data-bloco="galeria" data-fotos="foto4,foto1,foto2,foto3,rosas,rosa1"></div>
+  </section>
+
+  <section>
+    <p class="rot rv">Tapete rosé</p>
+    <h2 class="tit rv">Dress code</h2>
+    <div class="card rv" data-bloco="dresscode"></div>
+  </section>
+
+  <section>
+    <p class="rot rv">Presentes da estreia</p>
+    <h2 class="tit rv">Lista de presentes</h2>
+    <div class="rv" data-bloco="presentes"></div>
+  </section>
+
+  <section>
+    <p class="rot rv">Perguntas frequentes</p>
+    <h2 class="tit rv">Antes da sessão</h2>
+    <div class="rv" data-bloco="faq"></div>
+  </section>
+
+  <section>
+    <p class="rot rv">Garanta seu lugar</p>
+    <h2 class="tit rv">Confirme presença</h2>
+    <div class="card rv" data-bloco="rsvp"></div>
+    <div class="cv-btns"><button class="cv-btn rever" id="rever" type="button">↺ Rever o trailer</button><span data-bloco="compartilhar"></span></div>
+  </section>
+
+  <p class="assinatura">Convite digital · Sales Soluções</p>
+</main>
+
+<script src="app.js" defer></script>
+</body>
+</html>
